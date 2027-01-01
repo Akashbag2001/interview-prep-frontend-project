@@ -1,0 +1,161 @@
+@use "./styles/button.scss";
+
+:root {
+  /* Typography */
+  --font-sans:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Dark Theme (Default) */
+  --bg-primary: #1e1e1e;
+  --bg-surface: #2a2a2a;
+  --bg-raised: #323232;
+  --text-primary: #f5f5f5;
+  --text-muted: #bdbdbd;
+  --border-color: #3f3f46;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+
+  /* Brand accent (coral) */
+  --accent: #ff5a3c;
+  --accent-hover: #ff7357;
+  --accent-strong: #ff7a60;
+  --accent-contrast: #231311;
+  --accent-soft: rgba(255, 90, 60, 0.14);
+  --accent-ring: rgba(255, 90, 60, 0.28);
+
+  /* Functional alert colors */
+  --error-bg: #351b1b;
+  --error-border: #b33a3a;
+  --error-text: #f0b6b6;
+  --error-accent: #e44848;
+}
+
+[data-theme="light"] {
+  /* Light Theme */
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-raised: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+
+  /* Brand accent (coral) — deepened so white text clears AA on fills */
+  --accent: #cf3c26;
+  --accent-hover: #b53320;
+  --accent-strong: #c2351f;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(207, 60, 38, 0.1);
+  --accent-ring: rgba(207, 60, 38, 0.22);
+
+  /* Functional alert colors for light mode */
+  --error-bg: #fef2f2;
+  --error-border: #f87171;
+  --error-text: #991b1b;
+  --error-accent: #dc2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Floating / Header Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--text-muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+  }
+}
+
+.route-error {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.route-error__content {
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.route-error__eyebrow {
+  color: var(--error-accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-error__content p:not(.route-error__eyebrow) {
+  color: var(--text-muted);
+}
+
+.error-popup {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  width: min(calc(100% - 3rem), 24rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--error-border);
+  border-radius: 0.75rem;
+  background: var(--error-bg);
+  color: var(--error-text);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
+}
+
+.error-popup p {
+  margin-top: 0.35rem;
+  color: var(--error-text);
+}
+
+.error-popup__close {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--error-text);
+  cursor: pointer;
+  font-weight: 600;
+}
